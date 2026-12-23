@@ -1,5 +1,5 @@
 #ifndef _PPMP_BRAINFUCK_TEST
-#define _PPMP_BRAINFUCK_TEST
+#define _PPMP_BRAINFUCK_TEST 1
 
 #include "interpreter.h"
 

@@ -151,6 +151,38 @@
 #define __builtin_expect(...)\
 	(__list_rm_last__(__VA_ARGS__))
 
+/**
+ * @brief 判断类型是否可以转换，参数为__is_convertible(_From, _To)
+ */
+#define __is_convertible(...) __is_convertible_to(__VA_ARGS__)
+
+/**
+ * @brief 判断类型是否具有final修饰符，参数为__is_sealed(_Tp)
+ */
+#define __is_final(...) __is_sealed(__VA_ARGS__)
+
+/**
+ * @brief 判断是否存在指定名称的内建函数
+ */
+#define __has_builtin(builtin_func) __equal__(__cat_2__(__has_builtin_, builtin_func)(), 1)
+// 与GCC不同名的内建函数
+#define __has_builtin___builtin_assume() 1
+#define __has_builtin___builtin_unreachable() 1
+#define __has_builtin___builtin_return_address() 1
+#define __has_builtin___builtin_frame_address() 1
+#define __has_builtin___builtin_expect() 1
+#define __has_builtin___is_convertible() 1
+#define __has_builtin___is_final() 1
+// 与GCC同名的内建函数
+#define __has_builtin___is_class() 1
+#define __has_builtin___is_enum() 1
+#define __has_builtin___is_union() 1
+#define __has_builtin___is_polymorphic() 1
+#define __has_builtin___is_abstract() 1
+#define __has_builtin___is_pod() 1
+#define __has_builtin___is_empty() 1
+#define __has_builtin___is_assignable() 1
+
 #else
 
 #define __gccdef_active__() 0

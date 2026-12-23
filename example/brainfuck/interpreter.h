@@ -1,5 +1,5 @@
 #ifndef _PPMP_BRAINFUCK_INTERPRETER
-#define _PPMP_BRAINFUCK_INTERPRETER
+#define _PPMP_BRAINFUCK_INTERPRETER 1
 
 #include <ppmp/cat.h>
 #include <ppmp/str.h>
