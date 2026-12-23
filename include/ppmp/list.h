@@ -1,5 +1,5 @@
 #ifndef _PPMP_LIST
-#define _PPMP_LIST
+#define _PPMP_LIST 1
 
 #include "defs/placeholders.h"
 #include "defs/at.h"

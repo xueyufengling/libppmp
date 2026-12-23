@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_INCL_FOR_STOREPPFORI
-#define _PPMP_DEFS_INCL_FOR_STOREPPFORI
+#define _PPMP_DEFS_INCL_FOR_STOREPPFORI 1
 
 #include <ppmp/intl/cat.h>
 

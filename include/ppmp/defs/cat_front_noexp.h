@@ -1,5 +1,5 @@
-#ifndef _PPMP_CATFRONTNOEXP
-#define _PPMP_CATFRONTNOEXP
+#ifndef _PPMP_CAT_FRONT_NOEXP
+#define _PPMP_CAT_FRONT_NOEXP 1
 
 #define __cat_front_noexp__1(_0, ...) _0
 #define __cat_front_noexp__2(_0, _1, ...) _0##_1

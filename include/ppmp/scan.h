@@ -1,5 +1,5 @@
 #ifndef _PPMP_SCAN
-#define _PPMP_SCAN
+#define _PPMP_SCAN 1
 
 #include "defs/defer.h"
 #include "defs/scan.h"

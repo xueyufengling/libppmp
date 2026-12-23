@@ -1,5 +1,5 @@
 #ifndef _PPMP_LOOP
-#define _PPMP_LOOP
+#define _PPMP_LOOP 1
 
 #include "defs/repeat.h"
 #include "defs/while.h"

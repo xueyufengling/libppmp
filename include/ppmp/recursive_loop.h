@@ -1,5 +1,5 @@
-#ifndef _PPMP_RECURSIVELOOP
-#define _PPMP_RECURSIVELOOP
+#ifndef _PPMP_RECURSIVE_LOOP
+#define _PPMP_RECURSIVE_LOOP 1
 
 #include "defs/for_recursive.h"
 #include "defs/while_recursive.h"
@@ -35,4 +35,4 @@
  */
 #define __while_recursive__(expand_id) __cat_3__(__while_recursive_, expand_id, _intl__)
 
-#endif//_PPMP_RECURSIVELOOP
+#endif//_PPMP_RECURSIVE_LOOP

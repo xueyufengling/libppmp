@@ -1,5 +1,5 @@
 #ifndef _PPMP_TOKEN
-#define _PPMP_TOKEN
+#define _PPMP_TOKEN 1
 
 #include "intl/cat.h"
 

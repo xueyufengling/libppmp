@@ -1,5 +1,5 @@
-#ifndef _PPMP_SRCLOC
-#define _PPMP_SRCLOC
+#ifndef _PPMP_SRC_LOC
+#define _PPMP_SRC_LOC 1
 
 #include "cc.h"
 
@@ -16,4 +16,4 @@
 #define __func_sig__() (__FUNCSIG__)
 #endif
 
-#endif//_PPMP_SRCLOC
+#endif//_PPMP_SRC_LOC

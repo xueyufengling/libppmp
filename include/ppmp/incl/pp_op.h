@@ -1,5 +1,5 @@
-#ifndef _PPMP_INCL_PPOP
-#define _PPMP_INCL_PPOP
+#ifndef _PPMP_INCL_PP_OP
+#define _PPMP_INCL_PP_OP 1
 
 /**
  * @brief 利用#include导入头文件中的#if预处理指令对表达式求值并储存，储存值仅在所在的编译单元有效。
@@ -35,4 +35,4 @@
  */
 #include "../defs/incl/op/store_pp_op.h"
 
-#endif//_PPMP_INCL_PPOP
+#endif//_PPMP_INCL_PP_OP

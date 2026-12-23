@@ -1,5 +1,5 @@
 #ifndef _PPMP_EQUAL
-#define _PPMP_EQUAL
+#define _PPMP_EQUAL 1
 
 #include "defs/num_equal.h"
 

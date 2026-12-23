@@ -1,5 +1,5 @@
 #ifndef _PPMP_BOOL
-#define _PPMP_BOOL
+#define _PPMP_BOOL 1
 
 #include "intl/cat.h"
 #include "intl/bool.h"

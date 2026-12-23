@@ -1,5 +1,5 @@
-#ifndef _PPMP_INCL_PPINCL
-#define _PPMP_INCL_PPINCL
+#ifndef _PPMP_INCL_PP_INCL
+#define _PPMP_INCL_PP_INCL 1
 
 /**
  * @brief 间接#include头文件，用于#include重入
@@ -11,4 +11,4 @@
  */
 #define __pp_incl__() <ppmp/incl/intl/pp_incl_intl.h>
 
-#endif//_PPMP_INCL_PPINCL
+#endif//_PPMP_INCL_PP_INCL

@@ -1,5 +1,5 @@
 #ifndef _PPMP_ARITH
-#define _PPMP_ARITH
+#define _PPMP_ARITH 1
 
 #include "defs/inc.h"
 #include "defs/dec.h"

@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_INC
-#define _PPMP_DEFS_INC
+#define _PPMP_DEFS_INC 1
 
 #define __inc__n256() n255
 #define __inc__n255() n254

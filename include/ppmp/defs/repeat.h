@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_REPEAT
-#define _PPMP_DEFS_REPEAT
+#define _PPMP_DEFS_REPEAT 1
 
 #define __repeat_0_intl__(i, count, expand_macro, ...)\
 	__if_intl__(__not_equal__(i, __dec(count)))\

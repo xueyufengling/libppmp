@@ -1,5 +1,5 @@
 #ifndef _PPMP_CALL
-#define _PPMP_CALL
+#define _PPMP_CALL 1
 
 #include "defs/call_exp.h"
 

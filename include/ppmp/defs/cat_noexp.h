@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFS_CATNOEXP
-#define _PPMP_DEFS_CATNOEXP
+#ifndef _PPMP_DEFS_CAT_NOEXP
+#define _PPMP_DEFS_CAT_NOEXP 1
 
 #define __cat_noexp__1(...) __VA_ARGS__
 #define __cat_noexp__2(_0, ...) _0##__VA_ARGS__

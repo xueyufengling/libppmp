@@ -20,7 +20,7 @@ void ppmp::pp_store_header_gen(const std::string& incl_path, const std::string& 
 		return;
 	}
 	file << "#ifndef " << file_header_prot << "\n";
-	file << "#define " << file_header_prot << "\n\n";
+	file << "#define " << file_header_prot << " 1\n\n";
 	file << "#include <ppmp/intl/cat.h>\n\n";
 	file << "#define __" << store_name << "_digit_max_num__(...) " << n << "\n";
 	file << "#define __" << store_name << "_digit_max_idx__(...) " << (n - 1) << "\n";
@@ -214,7 +214,7 @@ void ppmp::pp_store_cmp_gen(const std::string& incl_path, const std::string& fil
 		return;
 	}
 	file << "#ifndef " << file_header_prot << "\n";
-	file << "#define " << file_header_prot << "\n\n";
+	file << "#define " << file_header_prot << " 1\n\n";
 	file << "#include <ppmp/intl/cat.h>\n\n";
 	file << "#define __cmp_" << store_name << "__(st1, st2) <__cat_5__(" << file_prefix << store_name << ", _cmp_, st1, _, st2).h>\n";
 	file << "#define __" << store_name << "_lt__(st1, st2) __cat_5__( __" << store_name << "_lt_, st1, _, st2, __)()\n";

@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_SCAN
-#define _PPMP_DEFS_SCAN
+#define _PPMP_DEFS_SCAN 1
 
 #define __scan_0_intl__0(...) __VA_ARGS__
 #define __scan_0_intl__1(...) __scan_0_intl__0(__scan_0_intl__0(__VA_ARGS__))

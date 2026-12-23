@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_WHILE
-#define _PPMP_DEFS_WHILE
+#define _PPMP_DEFS_WHILE 1
 
 #define __while_0_intl__(i, cond_macro, cond_params, expand_macro, ...)\
 	__if__(cond_macro(i, cond_params, __VA_ARGS__))\

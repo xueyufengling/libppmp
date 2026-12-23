@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFS_CALLEXP
-#define _PPMP_DEFS_CALLEXP
+#ifndef _PPMP_DEFS_CALL_EXP
+#define _PPMP_DEFS_CALL_EXP 1
 
 #define __call_exp__0(macro_name, ...) macro_name(__VA_ARGS__)
 #define __call_exp__1(macro_name, ...) macro_name(__VA_ARGS__)

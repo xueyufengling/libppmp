@@ -1,5 +1,5 @@
-#ifndef _PPMP_INCL_PPLOOP
-#define _PPMP_INCL_PPLOOP
+#ifndef _PPMP_INCL_PP_LOOP
+#define _PPMP_INCL_PP_LOOP 1
 
 #include "../intl/cat.h"
 
@@ -47,4 +47,4 @@
  */
 #define __pp_for_each__(overload) <ppmp/defs/incl/for_each/__cat_2__(pp_for_each_, overload).h>
 
-#endif//_PPMP_INCL_PPLOOP
+#endif//_PPMP_INCL_PP_LOOP

@@ -1,5 +1,5 @@
 #ifndef _PPMP_CAT
-#define _PPMP_CAT
+#define _PPMP_CAT 1
 
 #include "defs/cat_noexp.h"
 #include "defs/cat_front_noexp.h"

@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFSGEN
-#define _PPMP_DEFSGEN
+#ifndef _PPMP_DEFS_GEN
+#define _PPMP_DEFS_GEN 1
 
 #include <string>
 
@@ -60,4 +60,4 @@ void while_recursive_gen(const std::string& incl_path, int overload, int max_lev
 void call_exp_gen(const std::string& incl_path, int overload);
 }
 
-#endif//_PPMP_DEFSGEN
+#endif//_PPMP_DEFS_GEN

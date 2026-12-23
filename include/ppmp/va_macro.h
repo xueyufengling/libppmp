@@ -1,5 +1,5 @@
-#ifndef _PPMP_VAMACRO
-#define _PPMP_VAMACRO
+#ifndef _PPMP_VA_MACRO
+#define _PPMP_VA_MACRO 1
 
 #include "intl/cat.h"
 
@@ -18,4 +18,4 @@
 
 #define __call_va_macro__(macro_name, ...) __va_macro__(macro_name, __VA_ARGS__)(__VA_ARGS__)
 
-#endif//_PPMP_VAMACRO
+#endif//_PPMP_VA_MACRO

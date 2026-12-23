@@ -1,5 +1,5 @@
 #ifndef _PPMP_STR
-#define _PPMP_STR
+#define _PPMP_STR 1
 
 /**
  * @brief 不展开传入参数，直接将传入token字符串化

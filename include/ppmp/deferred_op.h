@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFERREDOP
-#define _PPMP_DEFERREDOP
+#ifndef _PPMP_DEFERRED_OP
+#define _PPMP_DEFERRED_OP 1
 
 #include "token.h"
 #include "scan.h"
@@ -12,4 +12,4 @@
 
 #define __unpack_deferred__(n_pass) __defer__(n_pass)(__unpack__)
 
-#endif//_PPMP_DEFERREDOP
+#endif//_PPMP_DEFERRED_OP

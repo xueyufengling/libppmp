@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFS_FORRECURSIVE
-#define _PPMP_DEFS_FORRECURSIVE
+#ifndef _PPMP_DEFS_FOR_RECURSIVE
+#define _PPMP_DEFS_FOR_RECURSIVE 1
 
 #define __for_recursive_0_intl__(begin_idx, end_idx, expand_macro, const_params, ...) __for_recursive_0__0(begin_idx, begin_idx, end_idx, expand_macro, __forward__(const_params), 1, __VA_ARGS__)
 #define __for_recursive_0__0(i, begin_idx, end_idx, expand_macro, const_params, ...) __for_recursive_0_intl__0(i, begin_idx, end_idx, expand_macro, __forward__(const_params), __VA_ARGS__)

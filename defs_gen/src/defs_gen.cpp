@@ -21,8 +21,8 @@ void ppmp::cat_noexp_gen(const std::string& incl_path, int n)
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_DEFS_CATNOEXP\n";
-	file << "#define _PPMP_DEFS_CATNOEXP\n\n";
+	file << "#ifndef _PPMP_DEFS_CAT_NOEXP\n";
+	file << "#define _PPMP_DEFS_CAT_NOEXP 1\n\n";
 	file << "#define __cat_noexp__1(...) __VA_ARGS__\n";
 	for(int i = 2; i <= n; ++i)
 	{
@@ -78,8 +78,8 @@ void ppmp::cat_front_noexp_gen(const std::string& incl_path, int n)
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_CATFRONTNOEXP\n";
-	file << "#define _PPMP_CATFRONTNOEXP\n\n";
+	file << "#ifndef _PPMP_CAT_FRONT_NOEXP\n";
+	file << "#define _PPMP_CAT_FRONT_NOEXP 1\n\n";
 	for(int i = 1; i <= n; ++i)
 	{
 		file << "#define __cat_front_noexp__" << i << "(";
@@ -123,7 +123,7 @@ void ppmp::scan_gen(const std::string& incl_path, int overload, int max_level)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_SCAN\n";
-	file << "#define _PPMP_DEFS_SCAN\n\n";
+	file << "#define _PPMP_DEFS_SCAN 1\n\n";
 	for(int i = 0; i < overload; ++i)
 	{
 		std::string macro_base = "__scan_" + std::to_string(i) + "_intl__";
@@ -157,7 +157,7 @@ void ppmp::inc_gen(const std::string& incl_path, int n)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_INC\n";
-	file << "#define _PPMP_DEFS_INC\n\n";
+	file << "#define _PPMP_DEFS_INC 1\n\n";
 	for(int i = n; i >= 1; --i)
 	{
 		if(i == 1)
@@ -203,7 +203,7 @@ void ppmp::dec_gen(const std::string& incl_path, int n)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_DEC\n";
-	file << "#define _PPMP_DEFS_DEC\n\n";
+	file << "#define _PPMP_DEFS_DEC 1\n\n";
 	for(int i = n; i >= 1; --i)
 	{
 		if(i == n)
@@ -254,7 +254,7 @@ void ppmp::at_gen(const std::string& incl_path, int n)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_AT\n";
-	file << "#define _PPMP_DEFS_AT\n\n";
+	file << "#define _PPMP_DEFS_AT 1\n\n";
 	file << "#define __list_max_size__() " << n << "\n\n";
 	for(int i = 0; i <= n; ++i)
 	{
@@ -296,8 +296,8 @@ void ppmp::list_front_gen(const std::string& incl_path, int n)
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_DEFS_LISTFRONT\n";
-	file << "#define _PPMP_DEFS_LISTFRONT\n\n";
+	file << "#ifndef _PPMP_DEFS_LIST_FRONT\n";
+	file << "#define _PPMP_DEFS_LIST_FRONT 1\n\n";
 	file << "#define __list_front__0(...)\n";
 	for(int i = 1; i <= n; ++i)
 	{
@@ -347,8 +347,8 @@ void ppmp::list_rest_gen(const std::string& incl_path, int n)
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_DEFS_LISTREST\n";
-	file << "#define _PPMP_DEFS_LISTREST\n\n";
+	file << "#ifndef _PPMP_DEFS_LIST_REST\n";
+	file << "#define _PPMP_DEFS_LIST_REST 1\n\n";
 	for(int i = 0; i <= n; ++i)
 	{
 		file << "#define __list_rest__" << i << "(";
@@ -389,7 +389,7 @@ void ppmp::placeholders_gen(const std::string& incl_path, int n)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_PLACEHOLDERS\n";
-	file << "#define _PPMP_DEFS_PLACEHOLDERS\n\n";
+	file << "#define _PPMP_DEFS_PLACEHOLDERS 1\n\n";
 	file << "#define __is_list_placeholders__()\\\n";
 	int total = n;  // n-1 个 1 + 1 个 0
 	if(total == 0)
@@ -473,7 +473,7 @@ void ppmp::defer_gen(const std::string& incl_path, int pass)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_DEFER\n";
-	file << "#define _PPMP_DEFS_DEFER\n\n";
+	file << "#define _PPMP_DEFS_DEFER 1\n\n";
 	file << "#define __defer__0(...) __VA_ARGS__\n";
 	file << "#define __defer__1(...) __VA_ARGS__ __empty__()\n";
 	for(int i = 2; i <= pass; ++i)
@@ -502,8 +502,8 @@ void ppmp::num_equal_gen(const std::string& incl_path, int n)
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_DEFS_NUMEQUAL\n";
-	file << "#define _PPMP_DEFS_NUMEQUAL\n\n";
+	file << "#ifndef _PPMP_DEFS_NUM_EQUAL\n";
+	file << "#define _PPMP_DEFS_NUM_EQUAL 1\n\n";
 	for(int i = -n; i <= n; ++i)
 	{
 		file << "#define __equal_def__";
@@ -542,7 +542,7 @@ void ppmp::repeat_gen(const std::string& incl_path, int overload)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_REPEAT\n";
-	file << "#define _PPMP_DEFS_REPEAT\n\n";
+	file << "#define _PPMP_DEFS_REPEAT 1\n\n";
 	for(int i = 0; i <= overload; ++i)
 	{
 		// 注：__repeat_<i>_intl__()也需要每个重载都定义，否则嵌套时会重入。
@@ -579,8 +579,8 @@ void ppmp::for_each_gen(const std::string& incl_path, int overload)
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_DEFS_FOREACH\n";
-	file << "#define _PPMP_DEFS_FOREACH\n\n";
+	file << "#ifndef _PPMP_DEFS_FOR_EACH\n";
+	file << "#define _PPMP_DEFS_FOR_EACH 1\n\n";
 	for(int i = 0; i <= overload; ++i)
 	{
 		file << "#define __for_each_" << i << "_intl__(i, end_idx, expand_macro, const_params, e, ...)\\\n";
@@ -624,7 +624,7 @@ void ppmp::for_gen(const std::string& incl_path, int overload)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_FOR\n";
-	file << "#define _PPMP_DEFS_FOR\n\n";
+	file << "#define _PPMP_DEFS_FOR 1\n\n";
 	for(int i = 0; i <= overload; ++i)
 	{
 		file << "#define __for_" << i << "_intl__(i, begin_idx, end_idx, expand_macro, const_params, ...)\\\n";
@@ -662,7 +662,7 @@ void ppmp::while_gen(const std::string& incl_path, int overload)
 		return;
 	}
 	file << "#ifndef _PPMP_DEFS_WHILE\n";
-	file << "#define _PPMP_DEFS_WHILE\n\n";
+	file << "#define _PPMP_DEFS_WHILE 1\n\n";
 	for(int i = 0; i <= overload; ++i)
 	{
 		file << "#define __while_" << i << "_intl__(i, cond_macro, cond_params, expand_macro, ...)\\\n";
@@ -698,8 +698,8 @@ void ppmp::for_recursive_gen(const std::string& incl_path, int overload, int rec
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_DEFS_FORRECURSIVE\n";
-	file << "#define _PPMP_DEFS_FORRECURSIVE\n\n";
+	file << "#ifndef _PPMP_DEFS_FOR_RECURSIVE\n";
+	file << "#define _PPMP_DEFS_FOR_RECURSIVE 1\n\n";
 	for(int i = 0; i <= overload; ++i)
 	{
 		file << "#define __for_recursive_" << i << "_intl__(begin_idx, end_idx, expand_macro, const_params, ...) ";
@@ -758,8 +758,8 @@ void ppmp::while_recursive_gen(const std::string& incl_path, int overload, int r
 		std::cerr << "failed to open file: " << path << std::endl;
 		return;
 	}
-	file << "#ifndef _PPMP_DEFS_WHILERECURSIVE\n";
-	file << "#define _PPMP_DEFS_WHILERECURSIVE\n\n";
+	file << "#ifndef _PPMP_DEFS_WHILE_RECURSIVE\n";
+	file << "#define _PPMP_DEFS_WHILE_RECURSIVE 1\n\n";
 	for(int i = 0; i <= overload; ++i)
 	{
 		file << "#define __while_recursive_" << i << "_intl__(cond_macro, expand_macro, const_params, ...) ";
@@ -819,8 +819,8 @@ void ppmp::call_exp_gen(const std::string& incl_path, int overload)
 		return;
 	}
 
-	file << "#ifndef _PPMP_DEFS_CALLEXP\n";
-	file << "#define _PPMP_DEFS_CALLEXP\n\n";
+	file << "#ifndef _PPMP_DEFS_CALL_EXP\n";
+	file << "#define _PPMP_DEFS_CALL_EXP 1\n\n";
 
 	for(int i = 0; i <= overload; ++i)
 	{

@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFS_LISTFRONT
-#define _PPMP_DEFS_LISTFRONT
+#ifndef _PPMP_DEFS_LIST_FRONT
+#define _PPMP_DEFS_LIST_FRONT 1
 
 #define __list_front__0(...)
 #define __list_front__1(_0, ...) _0

@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFS_LISTREST
-#define _PPMP_DEFS_LISTREST
+#ifndef _PPMP_DEFS_LIST_REST
+#define _PPMP_DEFS_LIST_REST 1
 
 #define __list_rest__0(...) __VA_ARGS__
 #define __list_rest__1(_0, ...) __VA_ARGS__

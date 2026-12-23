@@ -1,5 +1,5 @@
 #ifndef _PPMP_SEMANTIC
-#define _PPMP_SEMANTIC
+#define _PPMP_SEMANTIC 1
 
 #include "intl/cat.h"
 

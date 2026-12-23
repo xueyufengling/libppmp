@@ -1,5 +1,5 @@
 #ifndef _PPMP_CC
-#define _PPMP_CC
+#define _PPMP_CC 1
 
 // ***** 编译器类型 *****
 

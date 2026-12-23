@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_DEFER
-#define _PPMP_DEFS_DEFER
+#define _PPMP_DEFS_DEFER 1
 
 #define __defer__0(...) __VA_ARGS__
 #define __defer__1(...) __VA_ARGS__ __empty__()

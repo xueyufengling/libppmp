@@ -1,5 +1,5 @@
 #ifndef _PPMP_INTL_CAT
-#define _PPMP_INTL_CAT
+#define _PPMP_INTL_CAT 1
 
 #define __cat_2_noexp__(_0, _1) _0##_1
 

@@ -1,5 +1,5 @@
 #ifndef _PPMP_INTL_IF
-#define _PPMP_INTL_IF
+#define _PPMP_INTL_IF 1
 
 #include "cat.h"
 

@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_PLACEHOLDERS
-#define _PPMP_DEFS_PLACEHOLDERS
+#define _PPMP_DEFS_PLACEHOLDERS 1
 
 #define __is_list_placeholders__()\
 	1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, \

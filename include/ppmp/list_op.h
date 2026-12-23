@@ -1,5 +1,5 @@
-#ifndef _PPMP_LISTOP
-#define _PPMP_LISTOP
+#ifndef _PPMP_LIST_OP
+#define _PPMP_LIST_OP 1
 
 #include "intl/cat.h"
 #include "intl/if.h"
@@ -199,4 +199,4 @@
 #define __exp_macros__(expand_id, exp_name_macro, name_token_list, ...)\
 	__for_each__(expand_id)(__exp_macros_op__, __pack_list__(exp_name_macro, (__VA_ARGS__)), name_token_list)
 
-#endif // _PPMP_LISTOP
+#endif // _PPMP_LIST_OP

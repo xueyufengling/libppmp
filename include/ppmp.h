@@ -1,5 +1,5 @@
 #ifndef _PPMP
-#define _PPMP
+#define _PPMP 1
 
 /**
  * 提供了预处理器元编程的基本宏。

@@ -1,5 +1,5 @@
 #ifndef _PPMP_GCCDEF
-#define _PPMP_GCCDEF
+#define _PPMP_GCCDEF 1
 
 #include "cc.h"
 #include "list_op_step.h"

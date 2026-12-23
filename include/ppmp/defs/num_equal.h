@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFS_NUMEQUAL
-#define _PPMP_DEFS_NUMEQUAL
+#ifndef _PPMP_DEFS_NUM_EQUAL
+#define _PPMP_DEFS_NUM_EQUAL 1
 
 #define __equal_def__n256(x) x
 #define __equal_def__n255(x) x

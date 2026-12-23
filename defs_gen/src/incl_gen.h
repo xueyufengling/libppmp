@@ -1,5 +1,5 @@
-#ifndef _PPMP_INCLGENGEN
-#define _PPMP_INCLGENGEN
+#ifndef _PPMP_INCL_GEN
+#define _PPMP_INCL_GEN 1
 
 #include <string>
 
@@ -43,4 +43,4 @@ extern void pp_while_gen(const std::string& incl_path, int overload, int n = 19)
 extern void pp_for_each_gen(const std::string& incl_path, int overload, int n = 19);
 }
 
-#endif//_PPMP_INCLGENGEN
+#endif//_PPMP_INCL_GEN

@@ -1,5 +1,5 @@
-#ifndef _PPMP_LISTOPSTEP
-#define _PPMP_LISTOPSTEP
+#ifndef _PPMP_LIST_OP_STEP
+#define _PPMP_LIST_OP_STEP 1
 
 #include "intl/if.h"
 
@@ -31,4 +31,4 @@
 #define __strip_trailing_1_comma__(...)\
 	__strip_trailing_1_comma_intl__(__list_last_idx__(__VA_ARGS__), __VA_ARGS__)
 
-#endif//_PPMP_LISTOPSTEP
+#endif//_PPMP_LIST_OP_STEP

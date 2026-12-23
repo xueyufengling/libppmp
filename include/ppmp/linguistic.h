@@ -1,5 +1,5 @@
 #ifndef _PPMP_LINGUISTIC
-#define _PPMP_LINGUISTIC
+#define _PPMP_LINGUISTIC 1
 
 #include "list_op_step.h"
 #include "list.h"

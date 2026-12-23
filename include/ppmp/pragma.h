@@ -1,5 +1,5 @@
 #ifndef _PPMP_PRAGMA
-#define _PPMP_PRAGMA
+#define _PPMP_PRAGMA 1
 
 #include "cc.h"
 #include "str.h"

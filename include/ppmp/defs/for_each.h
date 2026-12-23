@@ -1,5 +1,5 @@
-#ifndef _PPMP_DEFS_FOREACH
-#define _PPMP_DEFS_FOREACH
+#ifndef _PPMP_DEFS_FOR_EACH
+#define _PPMP_DEFS_FOR_EACH 1
 
 #define __for_each_0_intl__(i, end_idx, expand_macro, const_params, e, ...)\
 	__if_intl__(__not_equal__(i, end_idx))\

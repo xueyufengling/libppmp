@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_INCL_OP_STOREPPOP
-#define _PPMP_DEFS_INCL_OP_STOREPPOP
+#define _PPMP_DEFS_INCL_OP_STOREPPOP 1
 
 #include <ppmp/intl/cat.h>
 

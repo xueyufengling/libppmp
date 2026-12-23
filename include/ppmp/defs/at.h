@@ -1,5 +1,5 @@
 #ifndef _PPMP_DEFS_AT
-#define _PPMP_DEFS_AT
+#define _PPMP_DEFS_AT 1
 
 #define __list_max_size__() 256
 
