@@ -65,4 +65,20 @@
 #define __std_cxx__ 0
 #endif
 
+// ***** 强制指定编译器兼容性，需要在#include本头文件前定义 *****
+
+#if defined(__cc_force_gcc_compat__)
+
+#undef __cc_msvc_compat__
+#define __cc_gcc_compat__ 1
+
+#endif
+
+#if defined(__cc_force_msvc_compat__)
+
+#undef __cc_gcc_compat__
+#define __cc_msvc_compat__ 1
+
+#endif
+
 #endif//_PPMP_CC

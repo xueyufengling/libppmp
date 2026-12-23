@@ -1,5 +1,5 @@
-#ifndef _PPMP_BRAINFUCK_TEST
-#define _PPMP_BRAINFUCK_TEST 1
+#ifndef _PPMP_BRAINFUCK_ARITH
+#define _PPMP_BRAINFUCK_ARITH 1
 
 #include "interpreter.h"
 
@@ -13,4 +13,4 @@
 
 #define __sub_result__(x, y) __ldcell__(1, __run__(__prog_sub__, 0, 0, y, x))
 
-#endif//_PPMP_BRAINFUCK_TEST
+#endif//_PPMP_BRAINFUCK_ARITH

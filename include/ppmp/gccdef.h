@@ -2,6 +2,7 @@
 #define _PPMP_GCCDEF 1
 
 #include "cc.h"
+#include "cat.h"
 #include "list_op_step.h"
 #include "loop.h"
 #include "token.h"
@@ -21,6 +22,17 @@
 #if !defined(__msvc_attribute_expand_id__)
 #define __msvc_attribute_expand_id__() 0
 #endif
+
+// 一些属性在MSVC是关键字，但在GCC是同名宏（为了兼容性），且展开为__attribute__((xxx))。为了在GCC模拟MSVC需要取消这些宏定义。
+#undef __asm
+#undef __restrict
+#undef __declspec
+#undef __forceinline
+#undef __stdcall
+#undef __cdecl
+#undef __fastcall
+#undef __vectorcall
+#undef __thiscall
 
 /**
  * MSVC没有__PRETTY_FUNCTION__宏，而是使用__FUNCSIG__，包含完整函数签名（参数类型等）的字符串。
@@ -71,6 +83,8 @@
 #define __msvc_attribute_declspec_dllimport(...) dllimport
 #define __msvc_attribute_declspec_deprecated(...) deprecated
 #define __msvc_attribute_declspec_aligned(n) align(n)
+// 注意：code_seg()是__declspec()属性,只用于代码段。而数据段使用#pragma section+__declspec(allocate)两段式模型分配。
+// 因此，在此处的section仅能用于代码段分配，禁止用于数据段分配。
 #define __msvc_attribute_declspec_section(sec) code_seg(sec)
 #define __msvc_attribute_declspec_naked(...) naked
 #define __msvc_attribute_declspec_noinline(...) noinline
@@ -162,8 +176,9 @@
 #define __is_final(...) __is_sealed(__VA_ARGS__)
 
 /**
- * @brief 判断是否存在指定名称的内建函数
+ * @brief 判断是否存在指定名称的内建函数，它在GCC中可以在#ifdef中求值。
  */
+// __has_builtin为GCC内建宏，取消定义、重定义均会警告且无法消除。
 #define __has_builtin(builtin_func) __equal__(__cat_2__(__has_builtin_, builtin_func)(), 1)
 // 与GCC不同名的内建函数
 #define __has_builtin___builtin_assume() 1

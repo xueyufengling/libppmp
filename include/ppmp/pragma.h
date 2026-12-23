@@ -43,4 +43,19 @@
  */
 #define __pragma_pack__(...) __pragma__(pack(__VA_ARGS__))
 
+/**
+ * @brief 打印消息
+ */
+#define __pragma_message__(...) __pragma__(message(__str__(__VA_ARGS__)))
+
+/**
+ * @brief 打印警告
+ */
+#if defined(__cc_gcc_compat__)
+#define __pragma_warning__(...) __pragma__(GCC warning __str__(__VA_ARGS__))
+#else
+// 不支持单独打印警告，则直接输出普通消息
+#define __pragma_warning__(...) __pragma_message__(__VA_ARGS__)
+#endif
+
 #endif//_PPMP_PRAGMA
