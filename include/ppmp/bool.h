@@ -10,13 +10,13 @@
  * @brief 将一个token或变长参数列表求值变为一个bool值，如果宏展开为nullptr、0、false或空则为0，否则为1。
  *	原理：只需要定义特定的token为false，其他的就都为true。利用token为false时展开为空，后面参数前移来决定bool值
  */
-#define __bool__(expr) __not_intl__(__is_empty__(__cat_2__(__bool_expr__, expr)()))
+#define __bool__(expr) __not_intl__(__is_empty__(__cat_3__(__bool_expr_, expr, __)()))
 
 // expr为空也将视作0
-#define __bool_expr__()
-#define __bool_expr__0()
-#define __bool_expr__false()
-#define __bool_expr__nullptr()
+#define __bool_expr___()
+#define __bool_expr_0__()
+#define __bool_expr_false__()
+#define __bool_expr_nullptr__()
 
 /**
  * @brief 逻辑非

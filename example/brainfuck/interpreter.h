@@ -163,8 +163,8 @@
 	)
 
 // 定义__equal__()宏所需的辅助宏
-#define __equal_def__lpbg(x) x
-#define __equal_def__lped(x) x
+#define __equal_def_lpbg__(x) x
+#define __equal_def_lped__(x) x
 
 // __exec__(指令缓冲, IP, DP, 带数据)
 // 执行指令并更新IP、DP，但执行完成后不进行IP自增

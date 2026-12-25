@@ -23,10 +23,10 @@ void ppmp::cat_noexp_gen(const std::string& incl_path, int n)
 	}
 	file << "#ifndef _PPMP_DEFS_CAT_NOEXP\n";
 	file << "#define _PPMP_DEFS_CAT_NOEXP 1\n\n";
-	file << "#define __cat_noexp__1(...) __VA_ARGS__\n";
+	file << "#define __cat_noexp_1__(...) __VA_ARGS__\n";
 	for(int i = 2; i <= n; ++i)
 	{
-		file << "#define __cat_noexp__" << i << "(";
+		file << "#define __cat_noexp_" << i << "__(";
 		for(int j = 0; j < i - 1; ++j)
 		{
 			file << "_" << j;
@@ -82,7 +82,7 @@ void ppmp::cat_front_noexp_gen(const std::string& incl_path, int n)
 	file << "#define _PPMP_CAT_FRONT_NOEXP 1\n\n";
 	for(int i = 1; i <= n; ++i)
 	{
-		file << "#define __cat_front_noexp__" << i << "(";
+		file << "#define __cat_front_noexp_" << i << "__(";
 		for(int j = 0; j < i; ++j)
 		{
 			file << "_" << j;
@@ -126,11 +126,11 @@ void ppmp::scan_gen(const std::string& incl_path, int overload, int max_level)
 	file << "#define _PPMP_DEFS_SCAN 1\n\n";
 	for(int i = 0; i < overload; ++i)
 	{
-		std::string macro_base = "__scan_" + std::to_string(i) + "_intl__";
-		file << "#define " << macro_base << "0(...) __VA_ARGS__\n";
+		std::string macro_base = "__scan_" + std::to_string(i) + "_intl_";
+		file << "#define " << macro_base << "0__(...) __VA_ARGS__\n";
 		for(int level = 1; level <= max_level; ++level)
 		{
-			file << "#define " << macro_base << level << "(...) " << macro_base << (level - 1) << "(" << macro_base << (level - 1) << "(__VA_ARGS__))\n";
+			file << "#define " << macro_base << level << "__(...) " << macro_base << (level - 1) << "__(" << macro_base << (level - 1) << "__(__VA_ARGS__))\n";
 		}
 		file << '\n';
 	}
@@ -162,22 +162,22 @@ void ppmp::inc_gen(const std::string& incl_path, int n)
 	{
 		if(i == 1)
 		{
-			file << "#define __inc__n" << i << "() 0\n";
+			file << "#define __inc_n" << i << "__() 0\n";
 		}
 		else
 		{
-			file << "#define __inc__n" << i << "() n" << (i - 1) << "\n";
+			file << "#define __inc_n" << i << "__() n" << (i - 1) << "\n";
 		}
 	}
 	for(int i = 0; i <= n; ++i)
 	{
 		if(i == n)
 		{
-			file << "#define __inc__" << i << "() n" << n << "\n";
+			file << "#define __inc_" << i << "__() n" << n << "\n";
 		}
 		else
 		{
-			file << "#define __inc__" << i << "() " << (i + 1) << "\n";
+			file << "#define __inc_" << i << "__() " << (i + 1) << "\n";
 		}
 	}
 	file << "\n#endif";
@@ -208,23 +208,23 @@ void ppmp::dec_gen(const std::string& incl_path, int n)
 	{
 		if(i == n)
 		{
-			file << "#define __dec__n" << i << "() " << n << "\n";
+			file << "#define __dec_n" << i << "__() " << n << "\n";
 		}
 		else
 		{
-			file << "#define __dec__n" << i << "() n" << (i + 1) << "\n";
+			file << "#define __dec_n" << i << "__() n" << (i + 1) << "\n";
 		}
 	}
-	file << "#define __dec__0() n1\n";
+	file << "#define __dec_0__() n1\n";
 	for(int i = 1; i <= n; ++i)
 	{
 		if(i == 1)
 		{
-			file << "#define __dec__" << i << "() 0\n";
+			file << "#define __dec_" << i << "__() 0\n";
 		}
 		else
 		{
-			file << "#define __dec__" << i << "() " << (i - 1) << "\n";
+			file << "#define __dec_" << i << "__() " << (i - 1) << "\n";
 		}
 	}
 	file << "\n#endif";
@@ -258,7 +258,7 @@ void ppmp::at_gen(const std::string& incl_path, int n)
 	file << "#define __list_max_size__() " << n << "\n\n";
 	for(int i = 0; i <= n; ++i)
 	{
-		file << "#define __at__" << i << "(";
+		file << "#define __at_" << i << "__(";
 		for(int j = 0; j <= i; ++j)
 		{
 			file << "_" << j;
@@ -273,6 +273,37 @@ void ppmp::at_gen(const std::string& incl_path, int n)
 		}
 		file << "...) _";
 		file << i << "\n";
+	}
+	file << "\n#endif";
+	file.close();
+}
+
+void ppmp::sizeof_token_begin_matched_paren_gen(const std::string& incl_path, int n)
+{
+	if(n < 0)
+	{
+		std::cerr << "n must be >= 0" << std::endl;
+		return;
+	}
+	std::string path = incl_path + "ppmp/defs/sizeof_token_begin_matched_paren.h";
+	std::ofstream file(path);
+	if(!file.is_open())
+	{
+		std::cerr << "failed to open file: " << path << std::endl;
+		return;
+	}
+	file << "#ifndef _PPMP_DEFS_SIZEOF_TOKEN_BEGIN_MATCHED_PAREN\n";
+	file << "#define _PPMP_DEFS_SIZEOF_TOKEN_BEGIN_MATCHED_PAREN 1\n\n";
+	file << "#define __sizeof_token_begin_matched_paren_max__() " << n << "\n\n";
+
+	for(int i = 0; i <= n; ++i)
+	{
+		file << "#define __sizeof_token_begin_matched_paren_intl_" << i << "__(discard, ...)\\\n";
+		file << "\t__if_else_intl__(__is_token_begin_with_matched_paren__(__VA_ARGS__))\\\n";
+		file << "\t(\\\n";
+		file << "\t\t__sizeof_token_begin_matched_paren_intl_" << (i + 1) << "__(__comma__ __VA_ARGS__),\\\n";
+		file << "\t\t" << (i + 1) << "\\\n";
+		file << "\t)\n\n";
 	}
 	file << "\n#endif";
 	file.close();
@@ -298,10 +329,10 @@ void ppmp::list_front_gen(const std::string& incl_path, int n)
 	}
 	file << "#ifndef _PPMP_DEFS_LIST_FRONT\n";
 	file << "#define _PPMP_DEFS_LIST_FRONT 1\n\n";
-	file << "#define __list_front__0(...)\n";
+	file << "#define __list_front_0__(...)\n";
 	for(int i = 1; i <= n; ++i)
 	{
-		file << "#define __list_front__" << i << "(";
+		file << "#define __list_front_" << i << "__(";
 		for(int j = 0; j < i; ++j)
 		{
 			file << "_" << j;
@@ -351,7 +382,7 @@ void ppmp::list_rest_gen(const std::string& incl_path, int n)
 	file << "#define _PPMP_DEFS_LIST_REST 1\n\n";
 	for(int i = 0; i <= n; ++i)
 	{
-		file << "#define __list_rest__" << i << "(";
+		file << "#define __list_rest_" << i << "__(";
 		for(int j = 0; j < i; ++j)
 		{
 			file << "_" << j;
@@ -474,11 +505,11 @@ void ppmp::defer_gen(const std::string& incl_path, int pass)
 	}
 	file << "#ifndef _PPMP_DEFS_DEFER\n";
 	file << "#define _PPMP_DEFS_DEFER 1\n\n";
-	file << "#define __defer__0(...) __VA_ARGS__\n";
-	file << "#define __defer__1(...) __VA_ARGS__ __empty__()\n";
+	file << "#define __defer_0__(...) __VA_ARGS__\n";
+	file << "#define __defer_1__(...) __VA_ARGS__ __empty__()\n";
 	for(int i = 2; i <= pass; ++i)
 	{
-		file << "#define __defer__" << i << "(...) __defer__" << (i - 1) << "(__VA_ARGS__ __empty__)()\n";
+		file << "#define __defer_" << i << "__(...) __defer_" << (i - 1) << "__(__VA_ARGS__ __empty__)()\n";
 	}
 	file << "\n#endif";
 	file.close();
@@ -506,7 +537,7 @@ void ppmp::num_equal_gen(const std::string& incl_path, int n)
 	file << "#define _PPMP_DEFS_NUM_EQUAL 1\n\n";
 	for(int i = -n; i <= n; ++i)
 	{
-		file << "#define __equal_def__";
+		file << "#define __equal_def_";
 		if(i < 0)
 		{
 			file << "n" << (-i);
@@ -515,7 +546,7 @@ void ppmp::num_equal_gen(const std::string& incl_path, int n)
 		{
 			file << i;
 		}
-		file << "(x) x\n";
+		file << "__(x) x\n";
 	}
 	file << "\n#endif";
 	file.close();
@@ -553,10 +584,10 @@ void ppmp::repeat_gen(const std::string& incl_path, int overload)
 		file << "\t\t__pass_alias__(2, __alias_repeat_" << i << "_intl__)(__inc__(i), count, expand_macro, __VA_ARGS__)\\\n";
 		file << "\t)\n";
 		file << "#define __alias_repeat_" << i << "_intl__() __repeat_" << i << "_intl__\n";
-		file << "#define __repeat__" << i << "(count, expand_macro, ...) ";
-		file << "__full_scan__(" << i << ")(__repeat_" << i << "_intl__(0, count, expand_macro, __VA_ARGS__))\n";
+		file << "#define __repeat_" << i << "__(count, expand_macro, ...) ";
+		file << "__full_scan__(" << i << ")(__repeat_" << i << "_intl__(0, count, expand_macro, __VA_ARGS__))\n\n";
 	}
-	file << "\n#endif\n";
+	file << "#endif\n";
 	file.close();
 }
 
@@ -590,16 +621,16 @@ void ppmp::for_each_gen(const std::string& incl_path, int overload)
 		file << "\t\t__pass_alias__(2, __alias_for_each_" << i << "_intl__)(__inc__(i), end_idx, expand_macro, __forward_deferred__(2)(const_params), __VA_ARGS__)\\\n";
 		file << "\t)\n";
 		file << "#define __alias_for_each_" << i << "_intl__() __for_each_" << i << "_intl__\n";
-		file << "#define __for_each__" << i << "(expand_macro, const_params, ...)\\\n";
+		file << "#define __for_each_" << i << "__(expand_macro, const_params, ...)\\\n";
 		file << "\t__if_apply_intl__(__not_equal__(__sizeof__(__VA_ARGS__), 0))\\\n";
 		file << "\t(\\\n";
 		file << "\t\t__clause__\\\n";
 		file << "\t\t(\\\n";
 		file << "\t\t\t__full_scan__(" << i << ")(__for_each_" << i << "_intl__(0, __sizeof__(__VA_ARGS__), expand_macro, __forward__(const_params), __VA_ARGS__))\\\n";
 		file << "\t\t)\\\n";
-		file << "\t)\n";
+		file << "\t)\n\n";
 	}
-	file << "\n#endif\n";
+	file << "#endif\n";
 	file.close();
 }
 
@@ -634,10 +665,10 @@ void ppmp::for_gen(const std::string& incl_path, int overload)
 		file << "\t\t__pass_alias__(2, __alias_for_" << i << "_intl__)(__inc__(i), begin_idx, end_idx, expand_macro, __forward_deferred__(2)(const_params), __VA_ARGS__)\\\n";
 		file << "\t)\n";
 		file << "#define __alias_for_" << i << "_intl__() __for_" << i << "_intl__\n";
-		file << "#define __for__" << i << "(begin_idx, end_idx, expand_macro, const_params, ...) ";
-		file << "__full_scan__(" << i << ")(__for_" << i << "_intl__(begin_idx, begin_idx, end_idx, expand_macro, __forward__(const_params), __VA_ARGS__))\n";
+		file << "#define __for_" << i << "__(begin_idx, end_idx, expand_macro, const_params, ...) ";
+		file << "__full_scan__(" << i << ")(__for_" << i << "_intl__(begin_idx, begin_idx, end_idx, expand_macro, __forward__(const_params), __VA_ARGS__))\n\n";
 	}
-	file << "\n#endif\n";
+	file << "#endif\n";
 	file.close();
 }
 
@@ -672,10 +703,10 @@ void ppmp::while_gen(const std::string& incl_path, int overload)
 		file << "\t\t__pass_alias__(2, __alias_while_" << i << "_intl__)(__inc__(i), cond_macro, __forward_deferred__(2)(cond_params), expand_macro, __VA_ARGS__)\\\n";
 		file << "\t)\n";
 		file << "#define __alias_while_" << i << "_intl__() __while_" << i << "_intl__\n";
-		file << "#define __while__" << i << "(cond_macro, cond_params, expand_macro, ...) ";
-		file << "__full_scan__(" << i << ")(__while_" << i << "_intl__(0, cond_macro, __forward__(cond_params), expand_macro, __VA_ARGS__))\n";
+		file << "#define __while_" << i << "__(cond_macro, cond_params, expand_macro, ...) ";
+		file << "__full_scan__(" << i << ")(__while_" << i << "_intl__(0, cond_macro, __forward__(cond_params), expand_macro, __VA_ARGS__))\n\n";
 	}
-	file << "\n#endif\n";
+	file << "#endif\n";
 	file.close();
 }
 
@@ -703,26 +734,26 @@ void ppmp::for_recursive_gen(const std::string& incl_path, int overload, int rec
 	for(int i = 0; i <= overload; ++i)
 	{
 		file << "#define __for_recursive_" << i << "_intl__(begin_idx, end_idx, expand_macro, const_params, ...) ";
-		file << "__for_recursive_" << i << "__0(begin_idx, begin_idx, end_idx, expand_macro, __forward__(const_params), 1, __VA_ARGS__)\n";
+		file << "__for_recursive_" << i << "_step_0__(begin_idx, begin_idx, end_idx, expand_macro, __forward__(const_params), 1, __VA_ARGS__)\n";
 		for(int level = 0; level <= recursive_depth; ++level)
 		{
 			if(level < recursive_depth)
 			{
-				file << "#define __for_recursive_" << i << "__" << level << "(i, begin_idx, end_idx, expand_macro, const_params, ...) ";
-				file << "__for_recursive_" << i << "_intl__" << level << "(i, begin_idx, end_idx, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
-				file << "#define __for_recursive_" << i << "_intl__" << level << "(i, begin_idx, end_idx, expand_macro, const_params, continue_iter, ...)\\\n";
+				file << "#define __for_recursive_" << i << "_step_" << level << "__(i, begin_idx, end_idx, expand_macro, const_params, ...) ";
+				file << "__for_recursive_" << i << "_step_" << level << "_intl__(i, begin_idx, end_idx, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
+				file << "#define __for_recursive_" << i << "_step_" << level << "_intl__(i, begin_idx, end_idx, expand_macro, const_params, continue_iter, ...)\\\n";
 				file << "\t__if_else_intl__(__and__(continue_iter, __not_equal__(i, end_idx)))\\\n";
 				file << "\t(\\\n";
 				//将expand_macro()的值展开后再传入下一次迭代，防止它作为一个整体被赋值给continue_iter
-				file << "\t\t__for_recursive_" << i << "__" << (level + 1) << "(__inc__(i), begin_idx, end_idx, expand_macro, __forward__(const_params), expand_macro(i, begin_idx, end_idx, const_params, __VA_ARGS__)),\\\n";
+				file << "\t\t__for_recursive_" << i << "_step_" << (level + 1) << "__(__inc__(i), begin_idx, end_idx, expand_macro, __forward__(const_params), expand_macro(i, begin_idx, end_idx, const_params, __VA_ARGS__)),\\\n";
 				file << "\t\t__VA_ARGS__\\\n";
 				file << "\t)\n";
 			}
 			else
 			{
-				file << "#define __for_recursive_" << i << "__" << recursive_depth << "(i, begin_idx, end_idx, expand_macro, const_params, ...) ";
-				file << "__for_recursive_" << i << "_intl__" << recursive_depth << "(i, begin_idx, end_idx, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
-				file << "#define __for_recursive_" << i << "_intl__" << recursive_depth << "(i, begin_idx, end_idx, expand_macro, const_params, continue_iter, ...)\\\n";
+				file << "#define __for_recursive_" << i << "_step_" << recursive_depth << "__(i, begin_idx, end_idx, expand_macro, const_params, ...) ";
+				file << "__for_recursive_" << i << "_step_" << recursive_depth << "_intl__(i, begin_idx, end_idx, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
+				file << "#define __for_recursive_" << i << "_step_" << recursive_depth << "_intl__(i, begin_idx, end_idx, expand_macro, const_params, continue_iter, ...)\\\n";
 				file << "\t__if_else_intl__(__and__(continue_iter, __not_equal__(i, end_idx)))\\\n";
 				file << "\t(\\\n";
 				file << "\t\tFOR_RECURSIVE_" << i << "_OUT_OF_RANGE,\\\n";
@@ -763,25 +794,25 @@ void ppmp::while_recursive_gen(const std::string& incl_path, int overload, int r
 	for(int i = 0; i <= overload; ++i)
 	{
 		file << "#define __while_recursive_" << i << "_intl__(cond_macro, expand_macro, const_params, ...) ";
-		file << "__while_recursive_" << i << "__0(cond_macro, expand_macro, __forward__(const_params), 1, __VA_ARGS__)\n";
+		file << "__while_recursive_" << i << "_step_0__(cond_macro, expand_macro, __forward__(const_params), 1, __VA_ARGS__)\n";
 		for(int level = 0; level <= recursive_depth; ++level)
 		{
 			if(level < recursive_depth)
 			{
-				file << "#define __while_recursive_" << i << "__" << level << "(cond_macro, expand_macro, const_params, ...) ";
-				file << "__while_recursive_" << i << "_intl__" << level << "(cond_macro, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
-				file << "#define __while_recursive_" << i << "_intl__" << level << "(cond_macro, expand_macro, const_params, continue_iter, ...)\\\n";
+				file << "#define __while_recursive_" << i << "_step_" << level << "__(cond_macro, expand_macro, const_params, ...) ";
+				file << "__while_recursive_" << i << "_step_" << level << "_intl__(cond_macro, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
+				file << "#define __while_recursive_" << i << "_step_" << level << "_intl__(cond_macro, expand_macro, const_params, continue_iter, ...)\\\n";
 				file << "\t__if_else_intl__(__and__(continue_iter, cond_macro(" << level << ", const_params, __VA_ARGS__)))\\\n";
 				file << "\t(\\\n";
-				file << "\t\t__while_recursive_" << i << "__" << (level + 1) << "(cond_macro, expand_macro, __forward__(const_params), expand_macro(" << level << ", const_params, __VA_ARGS__)),\\\n";
+				file << "\t\t__while_recursive_" << i << "_step_" << (level + 1) << "__(cond_macro, expand_macro, __forward__(const_params), expand_macro(" << level << ", const_params, __VA_ARGS__)),\\\n";
 				file << "\t\t__VA_ARGS__\\\n";
 				file << "\t)\n";
 			}
 			else
 			{
-				file << "#define __while_recursive_" << i << "__" << recursive_depth << "(cond_macro, expand_macro, const_params, ...) ";
-				file << "__while_recursive_" << i << "_intl__" << recursive_depth << "(cond_macro, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
-				file << "#define __while_recursive_" << i << "_intl__" << recursive_depth << "(cond_macro, expand_macro, const_params, continue_iter, ...)\\\n";
+				file << "#define __while_recursive_" << i << "_step_" << recursive_depth << "__(cond_macro, expand_macro, const_params, ...) ";
+				file << "__while_recursive_" << i << "_step_" << recursive_depth << "_intl__(cond_macro, expand_macro, __forward__(const_params), __VA_ARGS__)\n";
+				file << "#define __while_recursive_" << i << "_step_" << recursive_depth << "_intl__(cond_macro, expand_macro, const_params, continue_iter, ...)\\\n";
 				file << "\t__if_else_intl__(__and__(continue_iter, cond_macro(" << recursive_depth << ", const_params, __VA_ARGS__)))\\\n";
 				file << "\t(\\\n";
 				file << "\t\tWHILE_RECURSIVE_" << i << "_OUT_OF_RANGE,\\\n";
@@ -824,7 +855,7 @@ void ppmp::call_exp_gen(const std::string& incl_path, int overload)
 
 	for(int i = 0; i <= overload; ++i)
 	{
-		file << "#define __call_exp__" << i << "(macro_name, ...) macro_name(__VA_ARGS__)\n";
+		file << "#define __call_exp_" << i << "__(macro_name, ...) macro_name(__VA_ARGS__)\n";
 	}
 
 	file << "\n#endif\n";

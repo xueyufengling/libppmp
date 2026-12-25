@@ -23,6 +23,9 @@ void dec_gen(const std::string& incl_path, int n);
 // 生成 defs/at.h
 void at_gen(const std::string& incl_path, int n);
 
+// 生成defs/call_exp.h
+void sizeof_token_begin_matched_paren_gen(const std::string& incl_path, int n);
+
 // 生成 defs/list_front.h
 void list_front_gen(const std::string& incl_path, int n);
 
@@ -58,6 +61,7 @@ void while_recursive_gen(const std::string& incl_path, int overload, int max_lev
 
 // 生成defs/call_exp.h
 void call_exp_gen(const std::string& incl_path, int overload);
+
 }
 
 #endif//_PPMP_DEFS_GEN

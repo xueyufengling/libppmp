@@ -9,11 +9,11 @@
 /**
  * @brief 自增运算，n表示负数
  */
-#define __inc__(x) __cat_2__(__inc__, x)()
+#define __inc__(x) __cat_3__(__inc_, x, __)()
 
 /**
  * @brief 自减运算，n表示负数
  */
-#define __dec__(x) __cat_2__(__dec__, x)()
+#define __dec__(x) __cat_3__(__dec_, x, __)()
 
 #endif//_PPMP_ARITH

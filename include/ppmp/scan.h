@@ -36,7 +36,7 @@
  * 		  原理：宏本身的宏体替换是展开主链、宏的每个参数的展开都是各自独立的支链。参数展开发生在宏体替换之前，并且参数展开过程会创建新的展开链，每条展开链都是独立的展开过程。
  * 		  在同一条展开链上，每次宏进行展开之前，将该宏涂蓝，涂蓝的宏在本次展开过程中不会再展开。
  */
-#define __defer__(n_pass) __cat_2__(__defer__, n_pass)
+#define __defer__(n_pass) __cat_3__(__defer_, n_pass, __)
 
 /**
  * @brief 仅在宏递归展开中使用，通过展开别名宏得到目标宏。需要额外展开n次才能得到目标宏。
@@ -61,20 +61,20 @@
 
 /**
  * 2^n次扫描。
- * 注：由于未知原因，__full_scan_n_intl__0(...)必须直接地定义为__VA_ARGS__，而下列写法虽然看上去正确但实际上对于较大（但理论上仍然可行的）展开次数会报错：
- * #define __full_scan_n_intl__0 __scan__
- * #define __full_scan_n_intl__0(...) __scan__(__VA_ARGS__)
- * 尽管这两种写法看上去没有问题，但多次测试发现只有#define __full_scan_n_intl__0(...) __VA_ARGS__的写法不会报错
+ * 注：由于未知原因，__scan_n_intl_0__(...)必须直接地定义为__VA_ARGS__，而下列写法虽然看上去正确但实际上对于较大（但理论上仍然可行的）展开次数会报错：
+ * #define __scan_n_intl_0__ __scan__
+ * #define __scan_n_intl_0__(...) __scan__(__VA_ARGS__)
+ * 尽管这两种写法看上去没有问题，但多次测试发现只有#define __scan_n_intl_0__(...) __VA_ARGS__的写法不会报错
  *
  * ！！！注意！！！
- * 如果在一个递归宏的定义中要完全展开另一个递归宏，则两个递归宏**必须**使用不同的__full_scan__()宏。
- * 如果两个宏均使用同一个展开宏，否则在外层宏展开__full_scan__()宏时内层的递归宏也使用同一个__full_scan__()宏展开，导致递归重入，内层递归宏的__full_scan__()根本不会展开，导致出错
+ * 如果在一个递归宏的定义中要完全展开另一个递归宏，则两个递归宏**必须**使用不同的__full_scan__(expand_id)宏。
+ * 如果两个宏均使用同一个展开宏，否则在外层宏展开__full_scan__(expand_id)宏时内层的递归宏也使用同一个__full_scan__(expand_id)宏展开，导致递归重入，内层递归宏的__full_scan__(expand_id)根本不会展开，导致预处理器报错
  */
 
 /**
  * @brief 选择第expand_id个__full_scan_n__()宏，其中n=expand_id，n不同时，对应的扫描宏名不同，但都是扫描功能完全相同。只用于防止嵌套递归时full scan递归重入。
  */
-#define __scan_level__(expand_id, level) __cat_4__(__scan_, expand_id, _intl__, level)
+#define __scan_level__(expand_id, level) __cat_5__(__scan_, expand_id, _intl_, level, __)
 #define __full_scan__(expand_id) __scan_level__(expand_id, __full_scan_level__())
 
 #endif//_PPMP_SCAN

@@ -15,6 +15,7 @@ void defs_gen(std::string incl_path, const int max_num, const int list_max_size,
 	cat_noexp_gen(incl_path, list_max_size);
 	cat_front_noexp_gen(incl_path, list_max_size);
 	at_gen(incl_path, list_max_size);
+	sizeof_token_begin_matched_paren_gen(incl_path, list_max_size);
 	placeholders_gen(incl_path, list_max_size);
 	list_front_gen(incl_path, list_max_size);
 	list_rest_gen(incl_path, list_max_size);

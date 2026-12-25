@@ -7,17 +7,18 @@
 #include "loop.h"
 #include "token.h"
 #include "list.h"
+#include "defined.h"
 
 // 统一使用GCC拓展语法，注意变量、函数名不能与本文件定义的宏名重合
 // 编译时的编译器必须与cc.h宏获取到的完全一致，否则非预期的宏替换会引发语法错误。
 
 #if defined(__cc_gcc_compat__)
 
-#define __gccdef_active__() 1
+#define __gccdef_active__(...) 1
 
 #elif defined(__cc_msvc_compat__)
 
-#define __gccdef_active__() 1
+#define __gccdef_active__(...) 1
 
 #if !defined(__msvc_attribute_expand_id__)
 #define __msvc_attribute_expand_id__() 0
@@ -45,59 +46,62 @@
 #define __thread __declspec(thread)
 
 // 不能写在__declspec()中的属性，需要写成独立关键字
-#define __msvc_attribute_keyword_always_inline(...) __forceinline
-#define __msvc_attribute_keyword_stdcall(...) __stdcall
-#define __msvc_attribute_keyword_cdecl(...) __cdecl
-#define __msvc_attribute_keyword_fastcall(...) __fastcall
-#define __msvc_attribute_keyword_vectorcall(...) __vectorcall
-#define __msvc_attribute_keyword_thiscall(...) __thiscall
-#define __msvc_attribute_keyword_dllexport(...)
-#define __msvc_attribute_keyword_dllimport(...)
-#define __msvc_attribute_keyword_deprecated(...)
-#define __msvc_attribute_keyword_aligned(n)
-#define __msvc_attribute_keyword_section(sec)
-#define __msvc_attribute_keyword_naked(...)
-#define __msvc_attribute_keyword_noinline(...)
-#define __msvc_attribute_keyword_noreturn(...)
+#define __msvc_attribute_keyword_always_inline(...) (__forceinline)
+#define __msvc_attribute_keyword_stdcall(...) (__stdcall)
+#define __msvc_attribute_keyword_cdecl(...) (__cdecl)
+#define __msvc_attribute_keyword_fastcall(...) (__fastcall)
+#define __msvc_attribute_keyword_vectorcall(...) (__vectorcall)
+#define __msvc_attribute_keyword_thiscall(...) (__thiscall)
 
-#define __msvc_attribute_keyword_op_intl__(...)\
-	__cat_front__(2, __msvc_attribute_keyword_, __VA_ARGS__)(__list_rest__(1)(__VA_ARGS__))
+// 对于未定义__msvc_attribute_keyword_xxx()的属性xxx，将直接忽略而不会报错。
 
 #define __msvc_attribute_keyword_op__(i, begin_idx, end_idx, const_params, attr)\
-	__msvc_attribute_keyword_op_intl__(__try_unpack__(attr))
+	__unpack_matched_paren_macro__(__cat_2__(__msvc_attribute_keyword_, attr))
 
 #define __msvc_attribute_keyword__(...)\
 	__for_each__(__msvc_attribute_expand_id__())(__msvc_attribute_keyword_op__, , __VA_ARGS__)
 
 // 可以写在__declspec()中的属性
-#define aligned(n) (aligned, n)
-#define section(sec) (section, sec)
-
-#define __msvc_attribute_declspec_always_inline(...)
-#define __msvc_attribute_declspec_stdcall(...)
-#define __msvc_attribute_declspec_cdecl(...)
-#define __msvc_attribute_declspec_fastcall(...)
-#define __msvc_attribute_declspec_vectorcall(...)
-#define __msvc_attribute_declspec_thiscall(...)
-#define __msvc_attribute_declspec_dllexport(...) dllexport
-#define __msvc_attribute_declspec_dllimport(...) dllimport
-#define __msvc_attribute_declspec_deprecated(...) deprecated
-#define __msvc_attribute_declspec_aligned(n) align(n)
+#define __msvc_attribute_declspec_dllexport(...) (dllexport)
+#define __msvc_attribute_declspec_dllimport(...) (dllimport)
+#define __msvc_attribute_declspec_deprecated(...) (deprecated)
+#define __msvc_attribute_declspec_aligned(n) (align(n))
 // 注意：code_seg()是__declspec()属性,只用于代码段。而数据段使用#pragma section+__declspec(allocate)两段式模型分配。
 // 因此，在此处的section仅能用于代码段分配，禁止用于数据段分配。
-#define __msvc_attribute_declspec_section(sec) code_seg(sec)
-#define __msvc_attribute_declspec_naked(...) naked
-#define __msvc_attribute_declspec_noinline(...) noinline
-#define __msvc_attribute_declspec_noreturn(...) noreturn
+#define __msvc_attribute_declspec_section(sec) (code_seg(sec))
+#define __msvc_attribute_declspec_naked(...) (naked)
+#define __msvc_attribute_declspec_noinline(...) (noinline)
+#define __msvc_attribute_declspec_noreturn(...) (noreturn)
 
-#define __msvc_attribute_declspec_op_intl__(...)\
-	__back_va_opt_comma__(__cat_front__(2, __msvc_attribute_declspec_, __VA_ARGS__)(__list_rest__(1)(__VA_ARGS__)))
-
+/**
+ * attr可能的取值为xxx或xxx(...)，例如dllexport或section(".text")
+ * 直接拼接的结果则是__msvc_attribute_declspec_dllexport和__msvc_attribute_declspec_section(".text")
+ * 显然前者缺少()无法继续展开，__in_matched_paren__()判定为0：
+ * __token_in_matched_paren__(__msvc_attribute_declspec_dllexport)展开为空，
+ * __token_in_matched_paren__(__msvc_attribute_declspec_dllexport())展开为dllexport；
+ * 后者可以继续展开为(code_seg("text"))，__in_matched_paren__()判定为1：
+ * __token_in_matched_paren__(__msvc_attribute_declspec_section(".text"))展开为code_seg(".text")，
+ * __token_in_matched_paren__(__msvc_attribute_declspec_section(".text")())展开为__token_in_matched_paren__(code_seg(".text")())进一步展开为空。
+ */
 #define __msvc_attribute_declspec_op__(i, begin_idx, end_idx, const_params, attr)\
-	__msvc_attribute_declspec_op_intl__(__try_unpack__(attr))
+	__back_va_opt_comma__\
+	(\
+		__unpack_matched_paren_macro__(__cat_2__(__msvc_attribute_declspec_, attr))\
+	)
 
+// __declspec()属性为空则直接展开为空，略去空属性列表__declspec()
+#define __msvc_attribute_declspec_intl__(...)\
+	__if_intl__(__is_not_empty__(__VA_ARGS__))\
+	(\
+		__declspec(__VA_ARGS__)\
+	)
+
+/**
+ * 变长参数列表为GCC属性列表，如naked, always_inline, section(".text"), dllexport
+ * 对每个属性传入宏__msvc_attribute_declspec_op__()进行展开。
+ */
 #define __msvc_attribute_declspec__(...)\
-	__declspec(__strip_trailing_1_comma__(__for_each__(__msvc_attribute_expand_id__())(__msvc_attribute_declspec_op__, , __VA_ARGS__)))
+	__msvc_attribute_declspec_intl__(__strip_trailing_1_comma__(__for_each__(__msvc_attribute_expand_id__())(__msvc_attribute_declspec_op__, , __VA_ARGS__)))
 
 #define __msvc_attribute_intl__(...)\
 	__msvc_attribute_keyword__(__VA_ARGS__) __msvc_attribute_declspec__(__VA_ARGS__)
@@ -179,28 +183,29 @@
  * @brief 判断是否存在指定名称的内建函数，它在GCC中可以在#ifdef中求值。
  */
 // __has_builtin为GCC内建宏，取消定义、重定义均会警告且无法消除。
-#define __has_builtin(builtin_func) __equal__(__cat_2__(__has_builtin_, builtin_func)(), 1)
+#define __has_builtin(builtin_func) __is_token_begin_with_matched_paren__(__cat_3__(__has_builtin_, builtin_func, __)())
 // 与GCC不同名的内建函数
-#define __has_builtin___builtin_assume() 1
-#define __has_builtin___builtin_unreachable() 1
-#define __has_builtin___builtin_return_address() 1
-#define __has_builtin___builtin_frame_address() 1
-#define __has_builtin___builtin_expect() 1
-#define __has_builtin___is_convertible() 1
-#define __has_builtin___is_final() 1
+#define __has_builtin___builtin_assume__(...) ()
+#define __has_builtin___builtin_unreachable__(...) ()
+#define __has_builtin___builtin_return_address__(...) ()
+#define __has_builtin___builtin_frame_address__(...) ()
+#define __has_builtin___builtin_expect__(...) ()
+#define __has_builtin___is_convertible__(...) ()
+#define __has_builtin___is_final__(...) ()
 // 与GCC同名的内建函数
-#define __has_builtin___is_class() 1
-#define __has_builtin___is_enum() 1
-#define __has_builtin___is_union() 1
-#define __has_builtin___is_polymorphic() 1
-#define __has_builtin___is_abstract() 1
-#define __has_builtin___is_pod() 1
-#define __has_builtin___is_empty() 1
-#define __has_builtin___is_assignable() 1
+#define __has_builtin___is_class__(...) ()
+#define __has_builtin___is_enum__(...) ()
+#define __has_builtin___is_union__(...) ()
+#define __has_builtin___is_polymorphic__(...) ()
+#define __has_builtin___is_abstract__(...) ()
+#define __has_builtin___is_pod__(...) ()
+#define __has_builtin___is_empty__(...) ()
+#define __has_builtin___is_assignable__(...) ()
+#define __has_builtin___is_base_of__(...) ()
 
 #else
 
-#define __gccdef_active__() 0
+#define __gccdef_active__(...) 0
 
 #endif
 

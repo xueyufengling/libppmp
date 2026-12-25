@@ -5,6 +5,7 @@
 #include "intl/if.h"
 
 #include "list_op_step.h"
+#include "deferred_op.h"
 #include "loop.h"
 #include "equal.h"
 #include "arith.h"
@@ -12,39 +13,41 @@
 #include "scan.h"
 
 /**
- * 使用延迟展开的实现，循环中使用时注意expand_id必须不同，否则导致递归重入
+ * 使用延迟展开的实现，循环中嵌套使用时注意expand_id必须不同，否则导致__full_scan__(expand_id)递归重入，同名宏无法展开。
  */
 
-// 重复token列表
-#define __repeat_token_intl__(i, ...)\
+/**
+ * @brief 重复token列表，不同重复之间以分隔符delim隔开。
+ */
+#define __repeat_token_intl__(i, delim, ...)\
 	__if_intl__(__not_equal__(i, 0))\
 	(\
-		__if_else_intl__(__not_equal__(i, 1))\
+		__VA_ARGS__\
+		__if_intl__(__not_equal__(i, 1))\
 		(\
-			__append_comma__(__VA_ARGS__),\
-			__pack_list__(__VA_ARGS__)\
+			delim\
 		)\
-		__pass_alias__(2, __alias_repeat_token_intl__)(__dec__(i), __VA_ARGS__)\
+		__pass_alias__(2, __alias_repeat_token_intl__)(__dec__(i), __pack_list_deferred__(2)(delim), __VA_ARGS__)\
 	)
 #define __alias_repeat_token_intl__() __repeat_token_intl__
-#define __repeat_token__(expand_id, count, ...) __full_scan__(expand_id)(__repeat_token_intl__(count, __VA_ARGS__))
+#define __repeat_token__(expand_id, count, delim, ...) __full_scan__(expand_id)(__repeat_token_intl__(count, __pack_list__(delim), __VA_ARGS__))
 
-#define __cat_list_intl__(params_num, delim, result, cat_list_param, ...)\
+/**
+ * @brief 拼接任意长度的token，变长参数列表的元素以delim隔开。delim不能是特殊符号，必须保证拼接结果是合法的可拼接token
+ *		例如__cat_token__(_, a, b, c)将会得到a_b_c
+ *		原理：使用了宏递归展开，由于外层有__if__()和__if_else__()两个宏包围，因此需要3 pass才能完整展开递归的目标宏
+ */
+#define __cat_token_intl__(params_num, delim, result, list_param, ...)\
 	__if_intl__(__not_equal__(params_num, 0))\
 	(\
 		__if_else_intl__(__not_equal__(params_num, 1))\
 		(\
-			__pass_alias__(3, __alias_cat_list_intl__)(__dec__(params_num), delim, __cat__(3, result, cat_list_param, delim), __VA_ARGS__),\
-			__cat_2__(result, cat_list_param)\
+			__pass_alias__(3, __alias_cat_token_intl__)(__dec__(params_num), delim, __cat__(3, result, list_param, delim), __VA_ARGS__),\
+			__cat_2__(result, list_param)\
 		)\
 	)
-#define __alias_cat_list_intl__() __cat_list_intl__
-/**
- * @brief 拼接任意长度的token，变长参数列表的元素以delim隔开
- *		例如__cat_list__(_, a, b, c)将会得到a_b_c
- *		原理：使用了宏递归展开，由于外层有__if__()和__if_else__()两个宏包围，因此需要3 pass才能完整展开递归的目标宏
- */
-#define __cat_list__(expand_id, delim, ...) __full_scan__(expand_id)(__cat_list_intl__(__sizeof__(__VA_ARGS__), delim, , __VA_ARGS__))
+#define __alias_cat_token_intl__() __cat_token_intl__
+#define __cat_token__(expand_id, delim, ...) __full_scan__(expand_id)(__cat_token_intl__(__sizeof__(__VA_ARGS__), delim, , __VA_ARGS__))
 
 // 反转
 #define __inverse_intl__(params_num, ...)\

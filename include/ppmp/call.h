@@ -10,6 +10,6 @@
  * 		  用法：__call_exp__(n)(macro_name, ...)
  * 		  其中expand_id同循环的expand_id一样
  */
-#define __call_exp__(expand_id) __cat_2__(__call_exp__, expand_id)
+#define __call_exp__(expand_id) __cat_3__(__call_exp_, expand_id, __)
 
 #endif//_PPMP_CALL

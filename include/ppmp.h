@@ -11,15 +11,33 @@
  * 例如while递归的结束条件展开错误，就可能导致迭代次数远超预期，将在正确展开次数之后很远的地方才因语法错误而报错，乃至一直展开到最大迭代深度。
  */
 
-#include "ppmp/token.h"
-#include "ppmp/scan.h"
-#include "ppmp/str.h"
-#include "ppmp/cat.h"
 #include "ppmp/arith.h"
 #include "ppmp/bool.h"
+#include "ppmp/call.h"
+#include "ppmp/cat.h"
+#include "ppmp/cc.h"
+#include "ppmp/deferred_op.h"
+#include "ppmp/defined.h"
+#include "ppmp/equal.h"
+#include "ppmp/gccdef.h"
 #include "ppmp/if.h"
+#include "ppmp/linguistic.h"
+#include "ppmp/list_op_step.h"
+#include "ppmp/list_op.h"
 #include "ppmp/list.h"
 #include "ppmp/loop.h"
+#include "ppmp/pragma.h"
+#include "ppmp/recursive_loop.h"
+#include "ppmp/scan.h"
+#include "ppmp/semantic.h"
 #include "ppmp/src_loc.h"
+#include "ppmp/str.h"
+#include "ppmp/token.h"
+#include "ppmp/va_macro.h"
+
+#include "ppmp/incl/pp_cmp.h"
+#include "ppmp/incl/pp_incl.h"
+#include "ppmp/incl/pp_loop.h"
+#include "ppmp/incl/pp_op.h"
 
 #endif//_PPMP

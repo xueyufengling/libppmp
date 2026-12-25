@@ -1,6 +1,8 @@
 #ifndef _PPMP_INTL_CAT
 #define _PPMP_INTL_CAT 1
 
+// 轻量cat宏
+
 #define __cat_2_noexp__(_0, _1) _0##_1
 
 #define __cat_2__(_0, _1) __cat_2_noexp__(_0, _1)

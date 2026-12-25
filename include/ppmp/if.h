@@ -13,25 +13,25 @@
  */
 #define __clause__(...) (__VA_ARGS__)
 
-#define __if_else_apply_intl__1(true_result, ...)\
-	__if_intl__(__in_matched_paren__(true_result))\
+#define __if_else_apply_intl_1__(true_result, ...)\
+	__if_intl__(__is_matched_paren__(true_result))\
 	(\
 		__scan__\
 	)true_result
-#define __if_else_apply_intl__0(true_result, ...)\
-	__if_intl__(__in_matched_paren__(__VA_ARGS__))\
+#define __if_else_apply_intl_0__(true_result, ...)\
+	__if_intl__(__is_matched_paren__(__VA_ARGS__))\
 	(\
 		__scan__\
 	)__VA_ARGS__
-#define __if_else_apply_intl__(cond) __cat_2__(__if_else_apply_intl__, cond)
+#define __if_else_apply_intl__(cond) __cat_3__(__if_else_apply_intl_, cond, __)
 
-#define __if_apply_intl__1(...)\
-	__if_intl__(__in_matched_paren__(__VA_ARGS__))\
+#define __if_apply_intl_1__(...)\
+	__if_intl__(__is_matched_paren__(__VA_ARGS__))\
 	(\
 		__scan__\
 	)__VA_ARGS__
-#define __if_apply_intl__0(...)
-#define __if_apply_intl__(cond) __cat_2__(__if_apply_intl__, cond)
+#define __if_apply_intl_0__(...)
+#define __if_apply_intl__(cond) __cat_3__(__if_apply_intl_, cond, __)
 
 /**
  * @brief 条件代码，后部括号只能接收两个参数或列表，对应两个分支的代码，用法：

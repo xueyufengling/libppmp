@@ -8,6 +8,11 @@
  */
 #define __empty__(...)
 
+/**
+ * @brief 恒等宏
+ */
+#define __identity__(...) __VA_ARGS__
+
 #define __true__(...) 1
 #define __false__(...) 0
 
@@ -36,7 +41,7 @@
 /**
  * @brief 将unpack打包的结果全部解包成列表
  */
-#define __unpack__(pack) __scan__ pack
+#define __unpack__(pack) __identity__ pack
 
 /**
  * @brief 禁止展开

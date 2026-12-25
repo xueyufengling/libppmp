@@ -10,9 +10,9 @@
  * token拼接
  */
 
-#define __cat_noexp__(n) __cat_2__(__cat_noexp__, n)
+#define __cat_noexp__(n) __cat_3__(__cat_noexp_, n, __)
 
-#define __cat_front_noexp__(n) __cat_2__(__cat_front_noexp__, n)
+#define __cat_front_noexp__(n) __cat_3__(__cat_front_noexp_, n, __)
 
 /**
  * @brief 变长参数列表展开1次后的前n项连接，cat的强形式，参数数量如果少于n会引发编译错误
